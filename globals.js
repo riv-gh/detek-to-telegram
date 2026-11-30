@@ -80,6 +80,15 @@ const PREFIX_EMOJI = {
     LIGHTNING: '⚡ ',
 }
 
+const DEFAULT_PREVIOUS_DATA = {
+    lastUpdateDate: '00:00 00.00.0000',
+    thisStartUpdateDate: '00:00 00.00.0000',
+    lastTextInfo: '',
+    lastMessageId: 0,
+    lastStateClassLists:['', '']
+};
+
+const PREVIOUS_DATA_FILE = argEnvFile ? `_prevData[${argEnvFile}].json` : '_prevData.json';
 
 export {
     TELEGRAM_BOT_TOKEN,
@@ -101,4 +110,6 @@ export {
     SHUTDOWN_TEXT,
     PREFIX_EMOJI,
     BROWSER_EXECUTABLE_PATH,
+    DEFAULT_PREVIOUS_DATA,
+    PREVIOUS_DATA_FILE
 };
