@@ -18,7 +18,7 @@ if (!fs.existsSync(branchEnvFile)) {
 
 // если передан аргументом путь к .env файлу, то использовать его, иначе проверяем ветку
 // в случае если ветка не master/main то использовать .env.test (или .env.<branch>)
-const envFile = argEnvFile ?? (isMasterGitBranchOrNotFound() ? '.env' : branchEnvFile);
+const envFile = argEnvFile ?? (isMasterGitBranchOrNotFound(branchName) ? '.env' : branchEnvFile);
 
 if (!fs.existsSync(envFile)) {
     const envFileList = getFilesInFolderByMask('./', /^\.env/)
