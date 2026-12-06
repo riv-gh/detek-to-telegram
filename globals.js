@@ -2,7 +2,14 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
-import { currentGitBranch, isMasterGitBranchOrNotFound, getFilesInFolderByMask } from './helpersFunctions.js';
+import {
+    currentGitBranch,
+    isMasterGitBranchOrNotFound,
+    getFilesInFolderByMask,
+    getBoolEnv,
+    getRequireEnv,
+    getEnv,
+} from './helpersFunctions.js';
 
 //проверяем передан ли аргументом путь к .env файлу
 const argEnvFile = process.argv[2] ?? null;
@@ -27,20 +34,22 @@ if (!fs.existsSync(envFile)) {
 
 dotenv.config({ path: envFile });
 
-const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-const CHAT_ID = process.env.CHAT_ID;
+const TELEGRAM_BOT_TOKEN = getRequireEnv('TELEGRAM_BOT_TOKEN');
+
+const CHAT_ID = getRequireEnv('CHAT_ID');
 
 const DEFAULT_CITY = 'м. Київ';
-const CITY = process.env.CITY || DEFAULT_CITY;
-const STREET = process.env.STREET;
-const HOUSE = process.env.HOUSE;
-const APPEND_WEEK_DAYS = (process.env.APPEND_WEEK_DAYS === 'true');
+const CITY = getEnv('CITY', DEFAULT_CITY);
+const STREET = getRequireEnv('STREET');
+const HOUSE = getRequireEnv('HOUSE');
 
-const SEND_EMPTY_SHUTDOWN_DAY = (process.env.SEND_EMPTY_SHUTDOWN_DAY === 'true');
+const APPEND_WEEK_DAYS = getBoolEnv('APPEND_WEEK_DAYS');
 
-const USE_CUSTOM_STYLING = (process.env.USE_CUSTOM_STYLING === 'true');
+const SEND_EMPTY_SHUTDOWN_DAY = getBoolEnv('SEND_EMPTY_SHUTDOWN_DAY');
 
-const BROWSER_EXECUTABLE_PATH = process.env.BROWSER_EXECUTABLE_PATH || null;
+const USE_CUSTOM_STYLING = getBoolEnv('USE_CUSTOM_STYLING');
+
+const BROWSER_EXECUTABLE_PATH = getEnv('BROWSER_EXECUTABLE_PATH', null);
 
 
 let customStyleText = '';
@@ -62,7 +71,7 @@ const PHOTO_WHITE_BORDER_SIZE = 20;
 const TYPE_DELAY = 120;
 
 const DETEK_LINK = 'https://www.dtek-kem.com.ua/ua/shutdowns';
-const DETEK_KREM_LINK = process.env.DTEK_LINK || 'https://www.dtek-krem.com.ua/ua/shutdowns';
+const DETEK_KREM_LINK = getEnv('DTEK_LINK', 'https://www.dtek-krem.com.ua/ua/shutdowns');
 
 const UPDATE_DATE_SPLITTER = 'Дата оновлення інформації – ';
 

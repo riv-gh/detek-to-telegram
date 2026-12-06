@@ -146,6 +146,42 @@ function savePreviousData(filePath = '_previusData.json', data) {
     fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf-8');
 }   
 
+/** * Получает значение переменной окружения как boolean
+ * @param {string} name - имя переменной окружения
+ * @param {boolean} defaultValue - значение по умолчанию, если переменная не установлена
+ * @returns {boolean} - значение переменной окружения как boolean
+ */
+function getBoolEnv(name, defaultValue = false) {
+    const value = process.env[name];
+    if (value === undefined) {
+        return defaultValue;
+    }
+    return value.toLowerCase() === 'true';
+}
+
+/** * Проверяет наличие обязательной переменной окружения и возвращает её значение
+ * @param {string} name - имя переменной окружения
+ * @returns {string} - значение переменной окружения
+ * @throws {Error} - если переменная не найдена
+ */
+function getRequireEnv(name) {
+    const value = process.env[name];
+    if (!value) {
+        throw new Error(`Переменная "${name}" не задана! Пожалуйста, проверьте ваш .env файл или переменные окружения.`);
+    }
+    return value;
+}
+
+/** * Получает значение переменной окружения с возможностью указания значения по умолчанию
+ * @param {string} name - имя переменной окружения
+ * @param {string|null} defaultValue - значение по умолчанию, если переменная не установлена
+ * @returns {string|null} - значение переменной окружения или значение по умолчанию
+ */
+function getEnv(name, defaultValue = null) {
+    const value = process.env[name];    
+    return value !== undefined ? value : defaultValue;
+}
+
 export {
     addWhiteBorderToImage,
     delay,
@@ -157,4 +193,7 @@ export {
     getFilesInFolderByMask,
     loadPreviousData,
     savePreviousData,
+    getBoolEnv,
+    getRequireEnv,
+    getEnv,
 };
