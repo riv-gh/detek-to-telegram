@@ -14,7 +14,7 @@
 /* исправление "получаосвых не maybe" при добавлении недельной строки */
 #discon-fact .discon-fact-tables tbody tr:last-child td.cell-second-half::before,
 #discon-fact .discon-fact-tables tbody tr:last-child td.cell-first-half::before {
-    opacity: 0.5;
+    opacity: 1 !important;
 }
 /* //исправление "получаосвых не maybe" при добавлении недельной строки */
 
