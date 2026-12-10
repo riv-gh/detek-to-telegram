@@ -234,28 +234,6 @@ function browserIsLaunched() {
     return browser !== null;
 }
 
-/*async function browserClose() {
-    try {
-        const pid = browser?.process()?.pid;
-
-        if (browser?.connected) {
-            await browser.close();
-        }
-
-        if (pid) {
-            try {
-                process.kill(pid, 'SIGKILL');
-            } catch {}
-        }
-    }
-    catch (err) {
-        console.error('Close error:', err);
-    }
-    finally {
-        browser = null;
-    }
-}*/
-
 async function browserClose() {
     if (!browser) {
         return;
